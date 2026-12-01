@@ -6,16 +6,26 @@ const {
     resetPasswordUser,
 } = require("../services/authService");
 
+// Configure cookies for local development and production
 const isProduction = process.env.NODE_ENV === "production";
 
 const cookieOptions = {
     httpOnly: true,
     secure: isProduction,
-    sameSite: "lax",
+    sameSite: isProduction ? "none" : "lax",
     path: "/",
     maxAge: 24 * 60 * 60 * 1000,
 };
 
+// Cookie clearing must use matching cookie attributes
+const clearCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+};
+
+// Register a new user
 const register = async (req, res) => {
     const { user, token } = await registerUser(req.body);
 
@@ -28,6 +38,7 @@ const register = async (req, res) => {
     });
 };
 
+// Login an existing user
 const login = async (req, res) => {
     const { email, password } = req.body;
 
@@ -52,12 +63,7 @@ const getMe = (req, res) => {
 
 // Logout
 const logout = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: isProduction,
-        sameSite: "lax",
-        path: "/",
-    });
+    res.clearCookie("token", clearCookieOptions);
 
     res.status(200).json({
         success: true,
