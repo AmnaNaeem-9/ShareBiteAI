@@ -13,6 +13,7 @@ const requestRoutes = require("./routes/requestRoutes");
 const organizationRoutes = require("./routes/organizationRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
 const matchingRoutes = require("./routes/matchingRoutes");
+const connectDB = require("./config/db");
 
 const errorHandler = require("./middleware/errorMiddleware");
 
@@ -47,6 +48,15 @@ const apiLimiter = rateLimit({
 });
 
 app.use("/api", apiLimiter);
+// Connect to MongoDB before processing API requests
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
