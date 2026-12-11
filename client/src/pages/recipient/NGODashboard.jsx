@@ -359,7 +359,7 @@ function DonationActivity({ requests, loading }) {
       const month = months.find(
         (item) =>
           item.month ===
-            date.toLocaleString([], { month: "short" }) &&
+          date.toLocaleString([], { month: "short" }) &&
           item.year === date.getFullYear()
       );
 
@@ -411,11 +411,10 @@ function DonationActivity({ requests, loading }) {
                 </span>
 
                 <div
-                  className={`w-full max-w-9 rounded-t-md ${
-                    item.count > 0
+                  className={`w-full max-w-9 rounded-t-md ${item.count > 0
                       ? "bg-[#21865B]"
                       : "bg-[#F0E9DD]"
-                  }`}
+                    }`}
                   style={{
                     height: `${Math.max(
                       (item.count / maxCount) * 75,
@@ -489,11 +488,10 @@ function RecentRequests({ requests, loading, error }) {
               key={item}
               type="button"
               onClick={() => setFilter(item)}
-              className={`rounded-md px-2.5 py-2 text-[9px] font-semibold ${
-                filter === item
+              className={`rounded-md px-2.5 py-2 text-[9px] font-semibold ${filter === item
                   ? "bg-white text-[#21865B] shadow-sm"
                   : "text-[#657B71]"
-              }`}
+                }`}
             >
               {item}
             </button>
@@ -565,13 +563,12 @@ function RecentRequests({ requests, loading, error }) {
 
                       <td className="px-3 py-3">
                         <span
-                          className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
-                            request.status === "approved"
+                          className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${request.status === "approved"
                               ? "bg-[#EAF5EF] text-[#21865B]"
                               : request.status === "pending"
                                 ? "bg-[#FFF0D7] text-[#A56A00]"
                                 : "bg-[#F4F5F3] text-[#657B71]"
-                          }`}
+                            }`}
                         >
                           {mapped.requestStatus}
                         </span>
@@ -654,9 +651,8 @@ function mapRecommendation(result) {
       donation.description || "No additional description provided.",
     donor: donorName || "Unknown Donor",
     category: donation.category || "Other",
-    quantity: `${donation.quantity ?? "N/A"} ${
-      donation.measurement || ""
-    }`.trim(),
+    quantity: `${donation.quantity ?? "N/A"} ${donation.measurement || ""
+      }`.trim(),
     deadline: formatDeadline(donation.collectionDeadline),
     temperature: donation.temperature || "Not specified",
     pickupAddress: donation.pickupAddress || "Not specified",
